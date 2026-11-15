@@ -137,14 +137,14 @@ export default function DashboardView({ lang: propLang }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border-subtle">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-2xl font-black tracking-tight text-black-primary">
+            <h2 className="text-2xl font-bold font-roboto tracking-tight text-black-primary judul-utama">
               {lang === "id" ? "Dashboard Monitoring" : "Monitoring Dashboard"}
             </h2>
-            <Badge variant={isLive ? "yellow" : "neutral"} dot size="sm">
+            <Badge variant={isLive ? "yellow" : "neutral"} dot size="sm" className="font-roboto font-medium">
               {isLive ? "● Firestore Live Sync" : "Menghubungkan..."}
             </Badge>
           </div>
-          <p className="text-xs text-text-secondary mt-0.5">
+          <p className="text-xs font-normal font-opensans text-text-secondary mt-0.5 subjudul">
             {lang === "id"
               ? "Ringkasan real-time kesehatan inventaris, pergerakan stok, dan aktivitas operasional CHORAL."
               : "Real-time overview of inventory health, stock movements, and CHORAL operations."}
@@ -254,11 +254,11 @@ export default function DashboardView({ lang: propLang }) {
       <Card>
         <CardHeader>
           <div>
-            <CardTitle>{lang === "id" ? "Status Ketersediaan Stok" : "Stock Health Breakdown"}</CardTitle>
-            <CardDescription>
+            <CardTitle className="font-bold font-roboto">{lang === "id" ? "Status Ketersediaan Stok" : "Stock Health Breakdown"}</CardTitle>
+            <CardDescription className="font-normal font-opensans subjudul">
               {lang === "id"
-                ? "Pembagian fisik stok gudang berdasarkan status alokasi dan kelayakan jual."
-                : "Warehouse physical stock segregated by allocation status and salability."}
+                ? "Category Overview • Pembagian fisik stok gudang berdasarkan status alokasi dan kelayakan jual."
+                : "Category Overview • Warehouse physical stock segregated by allocation status and salability."}
             </CardDescription>
           </div>
           <span className="text-xs font-mono text-text-muted">
@@ -419,35 +419,53 @@ export default function DashboardView({ lang: propLang }) {
         <Card className="lg:col-span-2">
           <CardHeader>
             <div>
-              <CardTitle>{lang === "id" ? "Grafik Pergerakan Stok (Inbound vs Outbound)" : "Stock Movement Trend"}</CardTitle>
-              <CardDescription>
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <CardTitle className="font-bold font-roboto">
+                  {lang === "id" ? "Grafik Pergerakan Stok (Inbound vs Outbound)" : "Stock Movement Trend"}
+                </CardTitle>
+                <span className="px-2 py-0.5 rounded-md text-[11px] font-roboto font-medium bg-accent-yellow/20 text-black-primary border border-accent-yellow/40">
+                  Target: 47.8m
+                </span>
+              </div>
+              <CardDescription className="font-normal font-opensans subjudul">
                 {lang === "id"
-                  ? "Fluktuasi harian barang masuk (hasil produksi/supplier) vs barang keluar (fulfillment)"
-                  : "Daily fluctuation of incoming goods vs outgoing fulfillment orders"}
+                  ? "Category Overview • Fluktuasi harian barang masuk (hasil produksi/supplier) vs barang keluar (fulfillment)"
+                  : "Category Overview • Daily fluctuation of incoming goods vs outgoing fulfillment orders"}
               </CardDescription>
             </div>
 
-            <SegmentedControl
-              value={chartRange}
-              onChange={setChartRange}
-              options={[
-                { value: "7d", label: "7 Hari" },
-                { value: "30d", label: "30 Hari" },
-              ]}
-            />
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-roboto font-normal text-text-muted hidden sm:inline">
+                Overview
+              </span>
+              <SegmentedControl
+                value={chartRange}
+                onChange={setChartRange}
+                options={[
+                  { value: "7d", label: "7 Hari" },
+                  { value: "30d", label: "30 Hari" },
+                ]}
+              />
+            </div>
           </CardHeader>
           <CardContent>
             {/* Visual Bar Chart comparing In vs Out */}
             <div className="flex flex-col gap-4 pt-2">
-              <div className="flex items-center justify-end gap-4 text-xs font-semibold">
-                <span className="flex items-center gap-1.5">
-                  <span className="size-3 rounded-xs bg-accent-yellow border border-accent-yellow-border inline-block" />
-                  Barang Masuk (Incoming)
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="size-3 rounded-xs bg-punch-black inline-block" />
-                  Barang Keluar (Outgoing)
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-roboto font-medium text-black-primary">Sales Dashboard</span>
+                  <span className="text-xs text-text-muted font-roboto font-normal">• Target: 47.8m</span>
+                </div>
+                <div className="flex items-center gap-4 text-xs font-roboto font-medium">
+                  <span className="flex items-center gap-1.5 font-roboto font-medium text-text-secondary">
+                    <span className="size-3 rounded-xs bg-accent-yellow border border-accent-yellow-border inline-block" />
+                    Barang Masuk (Incoming)
+                  </span>
+                  <span className="flex items-center gap-1.5 font-roboto font-medium text-text-secondary">
+                    <span className="size-3 rounded-xs bg-punch-black inline-block" />
+                    Barang Keluar (Outgoing)
+                  </span>
+                </div>
               </div>
 
               {/* Chart Bars */}
@@ -476,7 +494,7 @@ export default function DashboardView({ lang: propLang }) {
                       </div>
                     </div>
 
-                    <span className="text-[10px] font-mono text-text-muted truncate">
+                    <span className="text-[10px] font-roboto font-normal text-text-muted truncate">
                       {item.date}
                     </span>
                   </div>
@@ -484,8 +502,8 @@ export default function DashboardView({ lang: propLang }) {
               </div>
 
               <div className="flex items-center justify-between text-xs text-text-secondary pt-1">
-                <span>Pergerakan live tercatat di Firestore</span>
-                <span className="font-mono font-bold text-black-primary">
+                <span className="font-roboto font-normal">Pergerakan live tercatat di Firestore</span>
+                <span className="font-roboto font-medium text-black-primary">
                   {stockMovements.length} Total Mutasi
                 </span>
               </div>

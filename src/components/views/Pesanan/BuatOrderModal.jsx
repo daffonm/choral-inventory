@@ -23,7 +23,13 @@ export default function BuatOrderModal({
   inventoryItems = [],
   lang = "id",
 }) {
-  const [orderId, setOrderId] = useState(`ORD-${Date.now().toString().slice(-6)}`);
+  const [orderId, setOrderId] = useState("");
+
+  React.useEffect(() => {
+    if (isOpen) {
+      setOrderId(`ORD-${Date.now().toString().slice(-6)}`);
+    }
+  }, [isOpen]);
   const [selectedSku, setSelectedSku] = useState("");
   const [marketplace, setMarketplace] = useState("Shopee");
   const [quantity, setQuantity] = useState("1");

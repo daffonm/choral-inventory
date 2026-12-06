@@ -1,25 +1,28 @@
-import { Roboto, Open_Sans, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/providers/AppProvider";
 import { AuthProvider } from "@/providers/AuthProvider";
 
-const roboto = Roboto({
-  weight: ["300", "400", "500", "700", "900"],
+// Judul, brand, navigasi & label grafik
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-roboto",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
-const openSans = Open_Sans({
-  weight: ["400", "500", "600", "700"],
+// Teks isi, deskripsi, input
+const plexSans = IBM_Plex_Sans({
+  weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-open-sans",
+  variable: "--font-plex-sans",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Kode SKU, barcode, angka & label teknis
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
 });
 
 export const metadata = {
@@ -31,7 +34,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="id"
-      className={`${roboto.variable} ${openSans.variable} ${geistMono.variable} h-full dark antialiased`}
+      className={`${spaceGrotesk.variable} ${plexSans.variable} ${jetbrainsMono.variable} h-full dark antialiased`}
       data-theme="dark"
       suppressHydrationWarning
     >

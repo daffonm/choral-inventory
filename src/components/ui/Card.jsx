@@ -70,7 +70,7 @@ export const CardTitle = forwardRef(function CardTitle(
       ref={ref}
       data-slot="card-title"
       className={cn(
-        "text-sm font-bold font-roboto tracking-tight text-black-primary",
+        "text-sm font-bold font-heading tracking-tight text-black-primary",
         className
       )}
       {...props}
@@ -89,7 +89,7 @@ export const CardDescription = forwardRef(function CardDescription(
       ref={ref}
       data-slot="card-description"
       className={cn(
-        "text-xs font-normal font-opensans text-text-secondary mt-0.5 max-w-lg leading-relaxed",
+        "text-xs font-normal font-subheading text-text-secondary mt-0.5 max-w-lg leading-relaxed",
         className
       )}
       {...props}

@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils/utils";
  * - Data slots (data-slot="button") for semantic introspection and styling hooks.
  */
 export const buttonVariants = cva(
-  "apple-press inline-flex items-center justify-center font-semibold select-none outline-none focus:outline-none focus-visible:ring-1 focus-visible:ring-accent-yellow/50 disabled:opacity-50 disabled:pointer-events-none transition-[background-color,border-color,color,box-shadow,transform] will-change-transform",
+  "apple-press inline-flex items-center justify-center font-semibold select-none outline-none focus:outline-none focus-visible:ring-1 focus-visible:ring-accent-yellow/50 disabled:opacity-50 disabled:pointer-events-none transition-[background-color,border-color,color,box-shadow,transform]",
   {
     variants: {
       variant: {

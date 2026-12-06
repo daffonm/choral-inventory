@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./shadcn-bridge.css";
 
 :root {
   /* ==========================================================================
@@ -200,53 +201,50 @@ html[data-theme="dark"],
   /* Standard Base Theme */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-roboto), Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-roboto: var(--font-roboto), Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-opensans: var(--font-open-sans), "Open Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-open-sans: var(--font-open-sans), "Open Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-heading: var(--font-roboto), Roboto, system-ui, -apple-system, sans-serif;
-  --font-subheading: var(--font-open-sans), "Open Sans", system-ui, -apple-system, sans-serif;
-  --font-nav: var(--font-roboto), Roboto, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: var(--font-space-grotesk), "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-subheading: var(--font-plex-sans), "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-nav: var(--font-space-grotesk), "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
 body {
   background-color: var(--surface-canvas);
   color: var(--text-primary);
-  font-family: var(--font-roboto), Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-plex-sans), "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 /* ==========================================================================
    TYPOGRAPHY SYSTEM
-   1. Judul Utama: Roboto Bold (700)
-   2. Subjudul ("Category Overview"): Open Sans Regular (400)
-   3. Menu Navigasi & Label Grafik: Roboto Regular (400) dan Roboto Medium (500)
+   1. Judul Utama: Space Grotesk Bold (700)
+   2. Subjudul & teks isi: IBM Plex Sans Regular (400)
+   3. Menu Navigasi & Label Grafik: Space Grotesk Regular (400) dan Medium (500)
+   4. Kode, SKU & angka: JetBrains Mono
    ========================================================================== */
 
-/* 1. Judul Utama -> Roboto Bold (700) */
+/* 1. Judul Utama -> Space Grotesk Bold (700) */
 h1, h2,
 .judul-utama,
 .font-heading,
 [data-slot="heading"] {
-  font-family: var(--font-roboto), Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
 }
 
-/* 2. Subjudul ("Category Overview") -> Open Sans Regular (400) */
+/* 2. Subjudul -> IBM Plex Sans Regular (400) */
 .subjudul,
 .font-subheading,
-.font-opensans,
 .subtitle,
 .subheading,
 [data-slot="subheading"],
 [data-slot="card-description"] {
-  font-family: var(--font-open-sans), "Open Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-subheading);
   font-weight: 400;
 }
 
-/* 3. Menu Navigasi & Label Grafik -> Roboto Regular (400) & Roboto Medium (500) */
+/* 3. Menu Navigasi & Label Grafik -> Space Grotesk Regular (400) & Medium (500) */
 nav,
 .sidebar-nav-item,
 [data-slot="sidebar-nav-item"],
@@ -257,7 +255,7 @@ nav,
 .chart-legend,
 .chart-axis,
 .font-nav {
-  font-family: var(--font-roboto), Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-heading);
 }
 
 /* Custom Selection & Focus Ring */
@@ -310,7 +308,6 @@ nav,
 /* Apple Instant Response Press for discrete standalone buttons */
 .apple-press {
   transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), opacity 140ms var(--ease-out);
-  will-change: transform;
 }
 
 .apple-press:active {
@@ -319,8 +316,8 @@ nav,
 
 /* Sidebar Nav Item: Zero gap, zero shrink, zero outline on click */
 .sidebar-nav-item {
-  font-family: var(--font-roboto), Roboto, system-ui, -apple-system, sans-serif;
-  font-weight: 400; /* Roboto Regular */
+  font-family: var(--font-nav);
+  font-weight: 400; /* Space Grotesk Regular */
   outline: none !important;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -330,7 +327,7 @@ nav,
 .sidebar-nav-item:hover,
 .sidebar-nav-item[aria-current="page"],
 .sidebar-nav-item.neon-selected-glow {
-  font-weight: 500; /* Roboto Medium */
+  font-weight: 500; /* Space Grotesk Medium */
 }
 
 .sidebar-nav-item:focus,
@@ -446,4 +443,63 @@ nav,
 .animate-view-slide-in-left {
   animation: viewSlideInFromLeft 320ms var(--ease-drawer) both;
   will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   LOGIN MOTION
+   Card entrance (once per visit), staggered content, error alert entrance,
+   submit-label crossfade. Transform/opacity only (plus a 2px blur on the
+   label crossfade). Reduced motion keeps the fades and drops the movement.
+   ========================================================================== */
+@keyframes login-card-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+@keyframes login-item-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes login-fade-in {
+  from { opacity: 0; }
+}
+
+.login-card {
+  animation: login-card-in 400ms var(--ease-out) both;
+}
+.login-stagger {
+  animation: login-item-in 400ms var(--ease-out) both;
+  animation-delay: calc(80ms + var(--i, 0) * 40ms);
+}
+
+.login-alert {
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.login-swap {
+  transition: opacity 200ms ease, filter 200ms ease;
+  @starting-style {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+.login-checkbox [data-slot="checkbox-indicator"] {
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card,
+  .login-stagger {
+    animation-name: login-fade-in;
+  }
+  .login-alert,
+  .login-checkbox [data-slot="checkbox-indicator"] {
+    transition-property: opacity;
+  }
 }

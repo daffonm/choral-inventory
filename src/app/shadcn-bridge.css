@@ -1,0 +1,43 @@
+/* ==========================================================================
+   SHADCN TOKEN BRIDGE
+   Maps the semantic token names that shadcn/ui components use
+   (bg-primary, border-input, ring-ring, text-muted-foreground, ...) onto the
+   existing CHORAL.ID Cyber Punch palette defined in globals.css.
+
+   This file never defines colours of its own: every value points at a
+   palette variable, so light/dark switching keeps working and the palette
+   stays the single source of truth.
+
+   components.json points the shadcn CLI at THIS file ("tailwind.css"), so any
+   CSS the CLI writes later lands here, never in globals.css.
+   ========================================================================== */
+
+@theme inline {
+  --color-background: var(--surface-canvas);
+  --color-foreground: var(--text-primary);
+
+  --color-card: var(--surface-card);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--surface-elevated);
+  --color-popover-foreground: var(--text-primary);
+
+  /* Primary action = Cyber Yellow CTA */
+  --color-primary: var(--accent-yellow);
+  --color-primary-foreground: var(--text-on-yellow);
+
+  --color-secondary: var(--surface-muted);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--surface-muted);
+  --color-muted-foreground: var(--text-muted);
+
+  /* shadcn "accent" is a neutral hover surface, not the yellow accent */
+  --color-accent: var(--surface-hover);
+  --color-accent-foreground: var(--text-primary);
+
+  /* Destructive = Cyber Red */
+  --color-destructive: var(--accent-red);
+
+  --color-border: var(--border-subtle);
+  --color-input: var(--border-default);
+  --color-ring: var(--accent-yellow);
+}

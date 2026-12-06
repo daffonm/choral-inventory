@@ -77,7 +77,7 @@ export const SegmentedControl = forwardRef(function SegmentedControl(
             data-active={isActive ? "true" : "false"}
             onClick={() => onChange(opt.value)}
             className={cn(
-              "apple-press relative z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-roboto outline-none focus:outline-none transition-colors duration-150",
+              "apple-press relative z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-nav outline-none focus:outline-none transition-colors duration-150",
               isActive
                 ? "text-black-primary font-medium"
                 : "text-text-secondary hover:text-black-primary font-normal"

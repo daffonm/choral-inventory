@@ -63,7 +63,7 @@ export default function AppHeader({ className, containerClassName }) {
         )}
       >
         <div className="flex items-center gap-3 min-w-0">
-          <h1 className="text-lg sm:text-xl font-bold font-roboto tracking-tight text-black-primary truncate">
+          <h1 className="text-lg sm:text-xl font-bold font-heading tracking-tight text-black-primary truncate">
             {currentTitle}
           </h1>
         </div>

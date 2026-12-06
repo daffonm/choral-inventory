@@ -17,13 +17,22 @@ const MARKETPLACES = [
   { id: "Direct B2B", label: "B2B / Offline", channel: "Corporate Direct Order" },
 ];
 
-export default function BuatOrderModal({
-  isOpen,
+const generateOrderId = () => `ORD-${Date.now().toString().slice(-6)}`;
+
+// Form state lives in BuatOrderModalContent, which only mounts while the modal
+// is open. This keeps Date.now() out of the prerender (Cache Components) and
+// gives every newly opened modal a fresh Order ID.
+export default function BuatOrderModal({ isOpen, ...props }) {
+  if (!isOpen) return null;
+  return <BuatOrderModalContent {...props} />;
+}
+
+function BuatOrderModalContent({
   onClose,
   inventoryItems = [],
   lang = "id",
 }) {
-  const [orderId, setOrderId] = useState(`ORD-${Date.now().toString().slice(-6)}`);
+  const [orderId, setOrderId] = useState(generateOrderId);
   const [selectedSku, setSelectedSku] = useState("");
   const [marketplace, setMarketplace] = useState("Shopee");
   const [quantity, setQuantity] = useState("1");
@@ -33,8 +42,6 @@ export default function BuatOrderModal({
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successInfo, setSuccessInfo] = useState(null);
-
-  if (!isOpen) return null;
 
   const selectedItem = inventoryItems.find(
     (i) => String(i.sku).toUpperCase() === String(selectedSku).toUpperCase()
@@ -47,7 +54,7 @@ export default function BuatOrderModal({
   const isOverStock = parsedQty > availableStock;
 
   const handleGenerateOrderId = () => {
-    setOrderId(`ORD-${Date.now().toString().slice(-6)}`);
+    setOrderId(generateOrderId());
   };
 
   const handleSubmit = async (e) => {
